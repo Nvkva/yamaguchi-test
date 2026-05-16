@@ -27,7 +27,6 @@ type SlideMeta = {
   shortLabel: string
   icon: string
   activeIcon: string
-  motion: 'from-left' | 'from-right' | 'from-bottom' | 'from-top'
 }
 
 type Mode = {
@@ -43,7 +42,6 @@ const slides: SlideMeta[] = [
     shortLabel: '2 в 1',
     icon: iconDryer,
     activeIcon: iconDryerActive,
-    motion: 'from-left',
   },
   {
     id: 'light',
@@ -51,7 +49,6 @@ const slides: SlideMeta[] = [
     shortLabel: '500 г',
     icon: iconFeather,
     activeIcon: iconFeatherActive,
-    motion: 'from-right',
   },
   {
     id: 'motor',
@@ -59,7 +56,6 @@ const slides: SlideMeta[] = [
     shortLabel: 'BLDC',
     icon: iconMotor,
     activeIcon: iconMotorActive,
-    motion: 'from-bottom',
   },
   {
     id: 'modes',
@@ -67,7 +63,6 @@ const slides: SlideMeta[] = [
     shortLabel: '9 AUTO',
     icon: iconPrograms,
     activeIcon: iconProgramsActive,
-    motion: 'from-top',
   },
 ]
 
@@ -146,10 +141,7 @@ function App() {
   }
 
   return (
-    <main
-      className="product-page"
-      style={{ '--active-slide': activeSlide } as React.CSSProperties}
-    >
+    <main className="product-page">
       <SideWheel
         activeIndex={activeSlide}
         items={slides}
@@ -198,6 +190,15 @@ function App() {
         meta={slides[3]}
       >
         <ModesSlide />
+        <div className="stories" aria-label="Примеры использования">
+          {stories.map((story, index) => (
+            <img
+              src={story}
+              alt={`Пример использования стайлера ${index + 1}`}
+              key={story}
+            />
+          ))}
+        </div>
       </SlideSection>
     </main>
   )
@@ -221,13 +222,70 @@ function SlideSection({
       ref={refCallback}
       className={`product-slide ${isActive ? 'is-active' : ''}`}
       data-index={index}
-      data-motion={meta.motion}
       id={meta.id}
       aria-label={meta.navLabel}
     >
       {children}
     </section>
   )
+}
+
+/** Сколько иконок одновременно на дуге (центр + по 2 сверху и снизу) */
+const WHEEL_SLOT_COUNT = 5
+
+/** Угловой диапазон дуги между крайними иконками */
+const WHEEL_VISIBLE_ARC_DEG = 60
+
+const WHEEL_FEATHER_SLIDE_INDEX = slides.findIndex((slide) => slide.id === 'light')
+const WHEEL_FEATHER_SLOT_OFFSET = -2
+
+const WHEEL_SLOT_OFFSETS = Array.from(
+  { length: WHEEL_SLOT_COUNT },
+  (_, index) => index - Math.floor(WHEEL_SLOT_COUNT / 2),
+)
+
+type WheelSlot = {
+  offset: number
+  slideIndex: number
+}
+
+function getWheelStepDeg() {
+  return WHEEL_VISIBLE_ARC_DEG / (WHEEL_SLOT_COUNT - 1)
+}
+
+function getWheelPolar(offset: number, stepDeg: number) {
+  const angle = (offset * stepDeg * Math.PI) / 180
+
+  return {
+    x: Math.cos(angle),
+    y: Math.sin(angle),
+  }
+}
+
+function getWheelSlideIndex(
+  activeIndex: number,
+  offset: number,
+  total: number,
+) {
+  return (activeIndex + offset + total) % total
+}
+
+function getWheelSlots(activeIndex: number, total: number): WheelSlot[] {
+  return WHEEL_SLOT_OFFSETS.map((offset) => {
+    if (offset === WHEEL_FEATHER_SLOT_OFFSET) {
+      const slideIndex =
+        activeIndex === WHEEL_FEATHER_SLIDE_INDEX
+          ? getWheelSlideIndex(activeIndex, -1, total)
+          : WHEEL_FEATHER_SLIDE_INDEX
+
+      return { offset, slideIndex }
+    }
+
+    return {
+      offset,
+      slideIndex: getWheelSlideIndex(activeIndex, offset, total),
+    }
+  })
 }
 
 function SideWheel({
@@ -239,51 +297,42 @@ function SideWheel({
   items: SlideMeta[]
   onSelect: (index: number) => void
 }) {
+  const wheelStepDeg = getWheelStepDeg()
+
   return (
     <nav className="side-wheel" aria-label="Навигация по слайдам">
-      <div className="wheel-orbit" aria-hidden="true" />
-      <div className="wheel-items">
-        {items.map((item, index) => {
-          const offset = getWheelOffset(index, activeIndex, items.length)
-          const isActive = index === activeIndex
+      <div className="wheel-stage">
+        <div className="wheel-orbit" aria-hidden="true" />
+        <div className="wheel-items">
+          {getWheelSlots(activeIndex, items.length).map(({ offset, slideIndex }) => {
+            const item = items[slideIndex]
+            const isActive = slideIndex === activeIndex
+            const { x, y } = getWheelPolar(offset, wheelStepDeg)
 
-          return (
-            <button
-              className={`wheel-button ${isActive ? 'is-active' : ''}`}
-              type="button"
-              key={item.id}
-              style={
-                {
-                  '--wheel-offset': offset,
-                  '--wheel-abs-offset': Math.abs(offset),
-                } as React.CSSProperties
-              }
-              aria-current={isActive ? 'step' : undefined}
-              aria-label={item.navLabel}
-              onClick={() => onSelect(index)}
-            >
-              <img src={isActive ? item.activeIcon : item.icon} alt="" />
-            </button>
-          )
-        })}
+            return (
+              <button
+                className={`wheel-button ${isActive ? 'is-active' : ''}`}
+                type="button"
+                key={`${offset}-${slideIndex}`}
+                style={
+                  {
+                    '--wheel-x': x,
+                    '--wheel-y': y,
+                  } as React.CSSProperties
+                }
+                aria-current={isActive ? 'step' : undefined}
+                aria-label={item.navLabel}
+                onClick={() => onSelect(slideIndex)}
+              >
+                <img src={isActive ? item.activeIcon : item.icon} alt="" />
+              </button>
+            )
+          })}
+        </div>
       </div>
       <p className="wheel-label">{items[activeIndex].navLabel}</p>
     </nav>
   )
-}
-
-function getWheelOffset(index: number, activeIndex: number, total: number) {
-  let offset = index - activeIndex
-
-  if (offset > total / 2) {
-    offset -= total
-  }
-
-  if (offset < -total / 2) {
-    offset += total
-  }
-
-  return offset
 }
 
 function DuoSlide() {
@@ -384,16 +433,6 @@ function ModesSlide() {
       <StarBadge className="modes-badge">
         Оптимальный ежедневный режим
       </StarBadge>
-
-      <div className="stories" aria-label="Примеры использования">
-        {stories.map((story, index) => (
-          <img
-            src={story}
-            alt={`Пример использования стайлера ${index + 1}`}
-            key={story}
-          />
-        ))}
-      </div>
     </article>
   )
 }
