@@ -16,11 +16,64 @@
   position: relative;
   display: grid;
   min-height: 100svh;
-  padding: clamp(28px, 5vw, 76px) clamp(18px, 6vw, 88px)
-    clamp(28px, 5vw, 76px) clamp(76px, 13vw, 220px);
+  padding: clamp(28px, 5vw, 76px) clamp(18px, 6vw, 88px) clamp(28px, 5vw, 76px) clamp(76px, 13vw, 220px);
   place-items: center;
   scroll-snap-align: center;
   scroll-snap-stop: always;
+}
+
+.product-slide--modes {
+  display: block;
+  min-height: auto;
+  padding: 0;
+  scroll-snap-align: start;
+}
+
+.modes-block {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2vw, 28px);
+  width: 100vw;
+  margin-right: calc(50% - 50vw);
+  margin-left: calc(50% - 50vw);
+  padding-bottom: clamp(24px, 4vw, 48px);
+}
+
+.modes-showcase {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 900;
+  min-height: clamp(420px, 47vw, 900px);
+  overflow: hidden;
+  opacity: 0.34;
+  background:
+    radial-gradient(circle at 78% 57%,
+      rgba(255, 255, 255, 0.12) 0 17%,
+      rgba(255, 255, 255, 0) 43%),
+    linear-gradient(120deg, #4b4d4b 0%, #595958 100%);
+  transform: translate3d(0, 13vh, 0) scale(0.94);
+  transition:
+    opacity 580ms ease,
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modes-showcase::before {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: clamp(48px, 7vw, 96px);
+  background: linear-gradient(180deg,
+      rgba(75, 77, 75, 0.92) 0%,
+      rgba(75, 77, 75, 0) 100%);
+  content: '';
+  pointer-events: none;
+}
+
+.product-slide.is-active .modes-showcase {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .showcase-card {
@@ -99,10 +152,8 @@
   cursor: pointer;
   opacity: 1;
   pointer-events: auto;
-  transform: translate(
-      calc(var(--wheel-x) * var(--wheel-radius) - 50%),
-      calc(var(--wheel-y) * var(--wheel-radius) - 50%)
-    );
+  transform: translate(calc(var(--wheel-x) * var(--wheel-radius) - 50%),
+      calc(var(--wheel-y) * var(--wheel-radius) - 50%));
   transition:
     width 520ms cubic-bezier(0.22, 1, 0.36, 1),
     height 520ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -124,10 +175,8 @@
 .wheel-button.is-active {
   width: var(--wheel-icon-size-active);
   height: var(--wheel-icon-size-active);
-  transform: translate(
-    calc(var(--wheel-x) * var(--wheel-radius) - 50%),
-    calc(var(--wheel-y) * var(--wheel-radius) - 50%)
-  );
+  transform: translate(calc(var(--wheel-x) * var(--wheel-radius) - 50%),
+      calc(var(--wheel-y) * var(--wheel-radius) - 50%));
   filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.28));
 }
 
@@ -150,14 +199,31 @@
 }
 
 .duo-card {
+  isolation: isolate;
+  background: #A29C9A;
+}
+
+/* 3 размытых эллипса */
+.duo-card::before {
+  position: absolute;
+  inset: -18%;
+  z-index: 0;
+  pointer-events: none;
+  content: '';
+
   background:
-    radial-gradient(
-      circle at 52% 42%,
-      rgba(245, 226, 216, 0.72) 0 16%,
-      rgba(222, 205, 196, 0.36) 26%,
-      rgba(255, 255, 255, 0) 44%
-    ),
-    linear-gradient(100deg, #beb9b4 0%, #d2ccc8 47%, #aaa5a2 100%);
+    radial-gradient(ellipse 42% 28% at 52% 6%,
+      rgba(255, 255, 255, 0.95) 0 30%,
+      rgba(255, 255, 255, 0) 62%),
+    radial-gradient(ellipse 38% 32% at 39% 43%,
+      rgba(245, 212, 172, 0.78) 0 30%,
+      rgba(245, 212, 172, 0) 64%),
+    radial-gradient(ellipse 42% 34% at 58% 64%,
+      rgba(255, 151, 106, 0.58) 0 30%,
+      rgba(255, 151, 106, 0) 66%);
+
+  filter: blur(334px);
+  transform: translateZ(0);
 }
 
 .duo-heading {
@@ -256,11 +322,9 @@
 
 .light-card {
   background:
-    radial-gradient(
-      circle at 25% 31%,
+    radial-gradient(circle at 25% 31%,
       rgba(250, 238, 219, 0.65) 0 12%,
-      rgba(255, 255, 255, 0) 34%
-    ),
+      rgba(255, 255, 255, 0) 34%),
     linear-gradient(90deg, #cfc7bd 0 45%, #aaa6a3 45% 100%);
 }
 
@@ -322,36 +386,34 @@
   padding: 18px;
   place-items: center;
   background: #4e4f50;
-  clip-path: polygon(
-    50% 0,
-    58% 9%,
-    70% 5%,
-    75% 17%,
-    88% 17%,
-    90% 31%,
-    100% 38%,
-    94% 50%,
-    100% 62%,
-    90% 69%,
-    88% 83%,
-    75% 83%,
-    70% 95%,
-    58% 91%,
-    50% 100%,
-    42% 91%,
-    30% 95%,
-    25% 83%,
-    12% 83%,
-    10% 69%,
-    0 62%,
-    6% 50%,
-    0 38%,
-    10% 31%,
-    12% 17%,
-    25% 17%,
-    30% 5%,
-    42% 9%
-  );
+  clip-path: polygon(50% 0,
+      58% 9%,
+      70% 5%,
+      75% 17%,
+      88% 17%,
+      90% 31%,
+      100% 38%,
+      94% 50%,
+      100% 62%,
+      90% 69%,
+      88% 83%,
+      75% 83%,
+      70% 95%,
+      58% 91%,
+      50% 100%,
+      42% 91%,
+      30% 95%,
+      25% 83%,
+      12% 83%,
+      10% 69%,
+      0 62%,
+      6% 50%,
+      0 38%,
+      10% 31%,
+      12% 17%,
+      25% 17%,
+      30% 5%,
+      42% 9%);
   color: #ffffff;
   font-size: clamp(12px, 1.35vw, 19px);
   font-weight: 950;
@@ -410,17 +472,6 @@
   width: clamp(88px, 8vw, 126px);
   font-size: clamp(10px, 1vw, 15px);
   transform: rotate(-9deg);
-}
-
-.modes-card {
-  overflow: hidden;
-  background:
-    radial-gradient(
-      circle at 78% 57%,
-      rgba(255, 255, 255, 0.12) 0 17%,
-      rgba(255, 255, 255, 0) 43%
-    ),
-    linear-gradient(120deg, #4b4d4b 0%, #595958 100%);
 }
 
 .modes-product {
@@ -603,8 +654,8 @@
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(10px, 1.5vw, 20px);
   align-items: end;
-  width: min(78vw, 1240px);
-  margin-top: clamp(16px, 2vw, 28px);
+  width: 100%;
+  padding-inline: clamp(10px, 1.5vw, 20px);
   opacity: 0.34;
   transform: translate3d(0, 13vh, 0) scale(0.94);
   transition:
@@ -643,6 +694,15 @@
 @media (max-width: 760px) {
   .product-slide {
     padding: 24px 14px 24px 58px;
+  }
+
+  .product-slide--modes {
+    padding: 0;
+  }
+
+  .modes-showcase {
+    aspect-ratio: auto;
+    min-height: min(680px, 88svh);
   }
 
   .showcase-card {
@@ -712,11 +772,9 @@
 
   .light-card {
     background:
-      radial-gradient(
-        circle at 26% 28%,
+      radial-gradient(circle at 26% 28%,
         rgba(250, 238, 219, 0.5) 0 16%,
-        rgba(255, 255, 255, 0) 36%
-      ),
+        rgba(255, 255, 255, 0) 36%),
       linear-gradient(180deg, #b2adaa 0 42%, #cfc7bd 42% 100%);
   }
 
@@ -876,12 +934,10 @@
   }
 
   .stories {
-    width: calc(100vw - 82px);
     display: flex;
     gap: 10px;
+    padding: 0 clamp(14px, 4vw, 20px) 8px;
     overflow-x: auto;
-    padding: 0 16px 8px;
-    margin-top: 14px;
     scroll-snap-type: x proximity;
   }
 
@@ -917,7 +973,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .showcase-card,
+  .modes-showcase,
+  .stories,
   .wheel-button,
   .mode-dots button {
     transition: none;

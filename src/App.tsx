@@ -188,16 +188,19 @@ function App() {
         index={3}
         isActive={activeSlide === 3}
         meta={slides[3]}
+        className="product-slide--modes"
       >
-        <ModesSlide />
-        <div className="stories" aria-label="Примеры использования">
-          {stories.map((story, index) => (
-            <img
-              src={story}
-              alt={`Пример использования стайлера ${index + 1}`}
-              key={story}
-            />
-          ))}
+        <div className="modes-block">
+          <ModesSlide />
+          <div className="stories" aria-label="Примеры использования">
+            {stories.map((story, index) => (
+              <img
+                src={story}
+                alt={`Пример использования стайлера ${index + 1}`}
+                key={story}
+              />
+            ))}
+          </div>
         </div>
       </SlideSection>
     </main>
@@ -206,12 +209,14 @@ function App() {
 
 function SlideSection({
   children,
+  className = '',
   index,
   isActive,
   meta,
   refCallback,
 }: {
   children: React.ReactNode
+  className?: string
   index: number
   isActive: boolean
   meta: SlideMeta
@@ -220,7 +225,7 @@ function SlideSection({
   return (
     <section
       ref={refCallback}
-      className={`product-slide ${isActive ? 'is-active' : ''}`}
+      className={`product-slide ${className} ${isActive ? 'is-active' : ''}`.trim()}
       data-index={index}
       id={meta.id}
       aria-label={meta.navLabel}
@@ -412,7 +417,7 @@ function ModesSlide() {
   const mode = modes[activeMode]
 
   return (
-    <article className="showcase-card modes-card">
+    <article className="modes-showcase">
       <img
         className="modes-product"
         src={dryerProduct}
