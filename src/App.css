@@ -26,6 +26,7 @@
   display: block;
   min-height: auto;
   padding: 0;
+  background: #ffffff;
   scroll-snap-align: start;
 }
 
@@ -46,46 +47,14 @@
   aspect-ratio: 1920 / 900;
   overflow: hidden;
   opacity: 0.34;
-  background:
-    radial-gradient(circle at 80% 52%,
-      rgba(255, 255, 255, 0.16) 0 18%,
-      rgba(255, 255, 255, 0) 45%),
-    radial-gradient(circle at 20% 56%,
-      rgba(255, 255, 255, 0.08) 0 20%,
-      rgba(255, 255, 255, 0) 48%),
-    linear-gradient(125deg, #4b4d4d 0%, #5b5b5b 100%);
+  background: linear-gradient(180deg,
+      rgba(121, 114, 110, 0) 0%,
+      #79726E 11.58%,
+      #4B4B4B 31.72%);
   transform: translate3d(0, 10vh, 0) scale(0.96);
   transition:
     opacity 580ms ease,
     transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.modes-showcase::before {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: clamp(48px, 7vw, 96px);
-  background: linear-gradient(180deg,
-      rgba(0, 0, 0, 0.78) 0%,
-      rgba(0, 0, 0, 0) 100%);
-  content: '';
-  pointer-events: none;
-}
-
-.modes-showcase::after {
-  position: absolute;
-  z-index: 1;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: clamp(54px, 7vw, 120px);
-  background: linear-gradient(180deg,
-      rgba(0, 0, 0, 0) 0%,
-      rgba(0, 0, 0, 0.5) 100%);
-  content: '';
-  pointer-events: none;
 }
 
 .product-slide.is-active .modes-showcase {
@@ -578,23 +547,31 @@
   max-width: 120px;
 }
 
-.modes-product {
+.modes-composition {
   position: absolute;
   z-index: 3;
   top: 10%;
-  left: 53%;
+  left: 50%;
   width: min(94vw, 1624px);
-  transform: translateX(-38%);
+  transform: translateX(-42%);
+}
+
+.modes-product {
+  display: block;
+  width: 100%;
+  height: auto;
   filter: drop-shadow(0 26px 38px rgba(0, 0, 0, 0.18));
   pointer-events: none;
 }
 
 .mode-panel {
   position: absolute;
-  z-index: 4;
-  top: 22.9%;
-  left: 35.4%;
-  width: 346px;
+  z-index: 1;
+  top: 22%;
+  left: 10.5%;
+  width: 21.3%;
+  min-width: 240px;
+  max-width: 346px;
   color: #ffffff;
   text-align: left;
 }
@@ -738,9 +715,11 @@
 }
 
 .modes-badge {
-  top: 30.5%;
-  left: 55%;
-  width: clamp(190px, 9.5vw, 214px);
+  top: 27%;
+  left: 40%;
+  width: 13.2%;
+  min-width: 160px;
+  max-width: 214px;
   padding: 14px;
   background: #ffffff;
   color: var(--text-dark);
@@ -964,9 +943,9 @@
     font-size: 10px;
   }
 
-  .modes-product {
+  .modes-composition {
     top: 8%;
-    left: 53%;
+    left: 50%;
     width: 178%;
     transform: translateX(-41%);
   }
@@ -979,9 +958,11 @@
   }
 
   .mode-panel {
-    top: 31%;
-    left: 7%;
-    width: min(76%, 346px);
+    top: 13%;
+    left: 4%;
+    width: 42%;
+    min-width: 0;
+    max-width: none;
   }
 
   .mode-card {
@@ -1053,10 +1034,12 @@
   }
 
   .modes-badge {
-    top: 39%;
-    right: 7%;
+    top: 18%;
+    right: 2%;
     left: auto;
-    width: 76px;
+    width: 18%;
+    min-width: 76px;
+    max-width: 120px;
     padding: 12px;
     font-size: 9px;
   }
@@ -1094,7 +1077,7 @@
   }
 
   .modes-badge {
-    top: 52%;
+    top: 25%;
   }
 
   .stories img {

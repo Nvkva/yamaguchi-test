@@ -436,21 +436,23 @@ function ModesSlide() {
   return (
     <>
       <article className="modes-showcase">
-        <img
-          className="modes-product"
-          src={dryerProduct}
-          alt="Фен Yamaguchi с длинным проводом"
-        />
+        <div className="modes-composition">
+          <img
+            className="modes-product"
+            src={dryerProduct}
+            alt="Фен Yamaguchi с длинным проводом"
+          />
 
-        <ModePanel
-          activeMode={activeMode}
-          mode={mode}
-          onSelectMode={setActiveMode}
-        />
+          <ModePanel
+            activeMode={activeMode}
+            mode={mode}
+            onSelectMode={setActiveMode}
+          />
 
-        <StarBadge className="modes-badge">
-          Оптимальный ежедневный режим
-        </StarBadge>
+          <StarBadge className="modes-badge">
+            Оптимальный ежедневный режим
+          </StarBadge>
+        </div>
       </article>
 
       <div className="stories" aria-label="Примеры использования">
