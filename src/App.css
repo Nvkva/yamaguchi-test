@@ -586,11 +586,12 @@
   width: min(94vw, 1624px);
   transform: translateX(-38%);
   filter: drop-shadow(0 26px 38px rgba(0, 0, 0, 0.18));
+  pointer-events: none;
 }
 
 .mode-panel {
   position: absolute;
-  z-index: 2;
+  z-index: 4;
   top: 22.9%;
   left: 35.4%;
   width: 346px;
