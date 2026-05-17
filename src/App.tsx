@@ -19,6 +19,7 @@ import iconMotor from "./assets/yamaguchi/Group 87612055.png";
 import iconFeather from "./assets/yamaguchi/Group 87612056.png";
 import iconDryer from "./assets/yamaguchi/hairdryer-1.png";
 import iconDryerActive from "./assets/yamaguchi/hairdryer.png";
+import mobileDuoVisual from "./assets/mobile/image 48.png";
 import mobileMotorVisual from "./assets/mobile/image 47.png";
 import mobileModesVisual from "./assets/mobile/Frame 87612297.png";
 import "./App.css";
@@ -188,7 +189,7 @@ function App() {
         isActive={isMobileLayout || activeSlide === 0}
         meta={slides[0]}
       >
-        <DuoSlide />
+        <DuoSlide isMobileLayout={isMobileLayout} />
       </SlideSection>
 
       <SlideSection
@@ -367,7 +368,7 @@ function SideWheel({
   );
 }
 
-function DuoSlide() {
+function DuoSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
   return (
     <article className="showcase-card duo-card">
       <span
@@ -397,7 +398,7 @@ function DuoSlide() {
 
       <img
         className="duo-product"
-        src={heroProduct}
+        src={isMobileLayout ? mobileDuoVisual : heroProduct}
         alt="Фен и стайлер Yamaguchi рядом с волосами"
       />
 
