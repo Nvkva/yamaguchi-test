@@ -199,15 +199,6 @@ function App() {
       >
         <div className="modes-block">
           <ModesSlide />
-          <div className="stories" aria-label="Примеры использования">
-            {stories.map((story, index) => (
-              <img
-                src={story}
-                alt={`Пример использования стайлера ${index + 1}`}
-                key={story}
-              />
-            ))}
-          </div>
         </div>
       </SlideSection>
     </main>
@@ -439,7 +430,7 @@ function MotorSlide() {
 }
 
 function ModesSlide() {
-  const [activeMode, setActiveMode] = useState(0);
+  const [activeMode, setActiveMode] = useState(2);
   const mode = modes[activeMode];
 
   return (
@@ -459,6 +450,16 @@ function ModesSlide() {
       <StarBadge className="modes-badge">
         Оптимальный ежедневный режим
       </StarBadge>
+
+      <div className="stories" aria-label="Примеры использования">
+        {stories.map((story, index) => (
+          <img
+            src={story}
+            alt={`Пример использования стайлера ${index + 1}`}
+            key={story}
+          />
+        ))}
+      </div>
     </article>
   );
 }
