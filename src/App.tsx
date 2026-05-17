@@ -199,8 +199,9 @@ function App() {
         index={1}
         isActive={isMobileLayout || activeSlide === 1}
         meta={slides[1]}
+        className="product-slide--light"
       >
-        <LightSlide />
+        <LightSlide isMobileLayout={isMobileLayout} />
       </SlideSection>
 
       <SlideSection
@@ -410,27 +411,55 @@ function DuoSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
   );
 }
 
-function LightSlide() {
+function LightSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
   return (
     <article className="showcase-card light-card">
-      <StarBadge className="light-badge">Не тяжелее чашки кофе</StarBadge>
-      <img
-        className="light-model"
-        src={lightModel}
-        alt="Девушка держит стайлер Yamaguchi и чашку кофе"
-      />
-
-      <div className="light-copy">
-        <h2>
-          СУПЕР-
-          <span>ЛЁГКИЙ</span>
-        </h2>
-        <p>
-          Уменьшает усталость рук при сушке волос, делая процедуру удобной и
-          приятной даже после напряжённого рабочего дня.
-        </p>
-        <strong>500 г</strong>
+      <div className="light-top-pill" aria-label="Лёгкость и комфорт в руке">
+        <span className="light-top-pill__icon" aria-hidden="true">
+          <img src={iconFeatherActive} alt="" />
+        </span>
+        <p>ЛЁГКОСТЬ И КОМФОРТ В РУКЕ</p>
       </div>
+      <StarBadge className="light-badge">Не тяжелее чашки кофе</StarBadge>
+      {isMobileLayout ? (
+        <>
+          <div className="light-copy">
+            <h2>
+              СУПЕР-
+              <span>ЛЁГКИЙ</span>
+            </h2>
+            <p>
+              Уменьшает усталость рук при сушке волос, делая процедуру удобной и
+              приятной даже после напряжённого рабочего дня.
+            </p>
+            <strong>500 г</strong>
+          </div>
+          <img
+            className="light-model"
+            src={lightModel}
+            alt="Девушка держит стайлер Yamaguchi и чашку кофе"
+          />
+        </>
+      ) : (
+        <>
+          <img
+            className="light-model"
+            src={lightModel}
+            alt="Девушка держит стайлер Yamaguchi и чашку кофе"
+          />
+          <div className="light-copy">
+            <h2>
+              СУПЕР-
+              <span>ЛЁГКИЙ</span>
+            </h2>
+            <p>
+              Уменьшает усталость рук при сушке волос, делая процедуру удобной и
+              приятной даже после напряжённого рабочего дня.
+            </p>
+            <strong>500 г</strong>
+          </div>
+        </>
+      )}
     </article>
   );
 }
