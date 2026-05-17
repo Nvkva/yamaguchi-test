@@ -19,6 +19,8 @@ import iconMotor from "./assets/yamaguchi/Group 87612055.png";
 import iconFeather from "./assets/yamaguchi/Group 87612056.png";
 import iconDryer from "./assets/yamaguchi/hairdryer-1.png";
 import iconDryerActive from "./assets/yamaguchi/hairdryer.png";
+import mobileMotorVisual from "./assets/mobile/image 47.png";
+import mobileModesVisual from "./assets/mobile/Frame 87612297.png";
 import "./App.css";
 
 type SlideMeta = {
@@ -105,9 +107,30 @@ const stories = [
 
 function App() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isMobileLayout, setIsMobileLayout] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(max-width: 760px)").matches
+      : false,
+  );
   const slideRefs = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 760px)");
+    const handleChange = (event: MediaQueryListEvent) => {
+      setIsMobileLayout(event.matches);
+    };
+
+    setIsMobileLayout(mediaQuery.matches);
+    mediaQuery.addEventListener("change", handleChange);
+
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
+
+  useEffect(() => {
+    if (isMobileLayout) {
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         const centeredEntry = entries
@@ -138,7 +161,7 @@ function App() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [isMobileLayout]);
 
   const handleSelectSlide = (index: number) => {
     slideRefs.current[index]?.scrollIntoView({
@@ -149,18 +172,20 @@ function App() {
 
   return (
     <main className="product-page">
-      <SideWheel
-        activeIndex={activeSlide}
-        items={slides}
-        onSelect={handleSelectSlide}
-      />
+      {!isMobileLayout && (
+        <SideWheel
+          activeIndex={activeSlide}
+          items={slides}
+          onSelect={handleSelectSlide}
+        />
+      )}
 
       <SlideSection
         refCallback={(element) => {
           slideRefs.current[0] = element;
         }}
         index={0}
-        isActive={activeSlide === 0}
+        isActive={isMobileLayout || activeSlide === 0}
         meta={slides[0]}
       >
         <DuoSlide />
@@ -171,7 +196,7 @@ function App() {
           slideRefs.current[1] = element;
         }}
         index={1}
-        isActive={activeSlide === 1}
+        isActive={isMobileLayout || activeSlide === 1}
         meta={slides[1]}
       >
         <LightSlide />
@@ -182,10 +207,10 @@ function App() {
           slideRefs.current[2] = element;
         }}
         index={2}
-        isActive={activeSlide === 2}
+        isActive={isMobileLayout || activeSlide === 2}
         meta={slides[2]}
       >
-        <MotorSlide />
+        <MotorSlide isMobileLayout={isMobileLayout} />
       </SlideSection>
 
       <SlideSection
@@ -193,12 +218,12 @@ function App() {
           slideRefs.current[3] = element;
         }}
         index={3}
-        isActive={activeSlide === 3}
+        isActive={isMobileLayout || activeSlide === 3}
         meta={slides[3]}
         className="product-slide--modes"
       >
         <div className="modes-block">
-          <ModesSlide />
+          <ModesSlide isMobileLayout={isMobileLayout} />
         </div>
       </SlideSection>
     </main>
@@ -409,12 +434,12 @@ function LightSlide() {
   );
 }
 
-function MotorSlide() {
+function MotorSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
   return (
     <article className="showcase-card motor-card">
       <img
         className="motor-visual"
-        src={motorVisual}
+        src={isMobileLayout ? mobileMotorVisual : motorVisual}
         alt="Бесщёточный мотор BLDC внутри фена Yamaguchi"
       />
       <div className="motor-copy">
@@ -429,16 +454,24 @@ function MotorSlide() {
   );
 }
 
-function ModesSlide() {
+function ModesSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
   const [activeMode, setActiveMode] = useState(2);
   const mode = modes[activeMode];
 
   return (
     <>
+      <div className="modes-mobile-header" aria-hidden="true">
+        <div className="modes-mobile-badge">
+          <span>9</span>
+          <small>AUTO programs</small>
+        </div>
+        <p>9 ПЕРСОНАЛЬНЫХ НАСТРОЕК: ОТ КЛАССИКИ ДО КРЕАТИВА</p>
+      </div>
+
       <article className="modes-showcase">
         <img
           className="modes-product"
-          src={dryerProduct}
+          src={isMobileLayout ? mobileModesVisual : dryerProduct}
           alt="Фен Yamaguchi с длинным проводом"
         />
 
