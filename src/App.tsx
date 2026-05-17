@@ -1,144 +1,151 @@
-import { useEffect, useRef, useState } from 'react'
-import heroProduct from './assets/yamaguchi/фен моб 1.png'
-import dryerPhoto from './assets/yamaguchi/image (1).png'
-import stylerPhoto from './assets/yamaguchi/image (2).png'
-import lightModel from './assets/yamaguchi/-----------------25-30---------------------------- (2).png'
-import motorVisual from './assets/yamaguchi/image 41.png'
-import dryerProduct from './assets/yamaguchi/Mask group.png'
-import storyOne from './assets/yamaguchi/image (3).png'
-import storyTwo from './assets/yamaguchi/image (4).png'
-import storyThree from './assets/yamaguchi/image (5).png'
-import storyFour from './assets/yamaguchi/image (6).png'
-import storyFive from './assets/yamaguchi/image (7).png'
-import storySix from './assets/yamaguchi/image 31.png'
-import iconProgramsActive from './assets/yamaguchi/Frame 87612327.png'
-import iconPrograms from './assets/yamaguchi/Frame 87612328.png'
-import iconFeatherActive from './assets/yamaguchi/Group 87612052.png'
-import iconMotorActive from './assets/yamaguchi/Group 87612054.png'
-import iconMotor from './assets/yamaguchi/Group 87612055.png'
-import iconFeather from './assets/yamaguchi/Group 87612056.png'
-import iconDryer from './assets/yamaguchi/hairdryer-1.png'
-import iconDryerActive from './assets/yamaguchi/hairdryer.png'
-import './App.css'
+import { useEffect, useRef, useState } from "react";
+import heroProduct from "./assets/yamaguchi/фен моб 1.png";
+import dryerPhoto from "./assets/yamaguchi/image (1).png";
+import stylerPhoto from "./assets/yamaguchi/image (2).png";
+import lightModel from "./assets/yamaguchi/-----------------25-30---------------------------- (2).png";
+import motorVisual from "./assets/yamaguchi/image 41.png";
+import dryerProduct from "./assets/yamaguchi/Mask group.png";
+import storyOne from "./assets/yamaguchi/image (3).png";
+import storyTwo from "./assets/yamaguchi/image (4).png";
+import storyThree from "./assets/yamaguchi/image (5).png";
+import storyFour from "./assets/yamaguchi/image (6).png";
+import storyFive from "./assets/yamaguchi/image (7).png";
+import storySix from "./assets/yamaguchi/image 31.png";
+import iconProgramsActive from "./assets/yamaguchi/Frame 87612327.png";
+import iconPrograms from "./assets/yamaguchi/Frame 87612328.png";
+import iconFeatherActive from "./assets/yamaguchi/Group 87612052.png";
+import iconMotorActive from "./assets/yamaguchi/Group 87612054.png";
+import iconMotor from "./assets/yamaguchi/Group 87612055.png";
+import iconFeather from "./assets/yamaguchi/Group 87612056.png";
+import iconDryer from "./assets/yamaguchi/hairdryer-1.png";
+import iconDryerActive from "./assets/yamaguchi/hairdryer.png";
+import "./App.css";
 
 type SlideMeta = {
-  id: string
-  navLabel: string
-  shortLabel: string
-  icon: string
-  activeIcon: string
-}
+  id: string;
+  navLabel: string;
+  shortLabel: string;
+  icon: string;
+  activeIcon: string;
+};
 
 type Mode = {
-  title: string
-  speed: string
-  temperature: string
-}
+  title: string;
+  speed: string;
+  temperature: string;
+};
 
 const slides: SlideMeta[] = [
   {
-    id: 'duo',
-    navLabel: 'ФЕН-СТАЙЛЕР 2 В 1',
-    shortLabel: '2 в 1',
+    id: "duo",
+    navLabel: "ФЕН-СТАЙЛЕР 2 В 1",
+    shortLabel: "2 в 1",
     icon: iconDryer,
     activeIcon: iconDryerActive,
   },
   {
-    id: 'light',
-    navLabel: 'СУПЕРЛЁГКИЙ',
-    shortLabel: '500 г',
+    id: "light",
+    navLabel: "СУПЕРЛЁГКИЙ",
+    shortLabel: "500 г",
     icon: iconFeather,
     activeIcon: iconFeatherActive,
   },
   {
-    id: 'motor',
-    navLabel: 'ИННОВАЦИОННЫЙ ЯПОНСКИЙ МОТОР',
-    shortLabel: 'BLDC',
+    id: "motor",
+    navLabel: "ИННОВАЦИОННЫЙ ЯПОНСКИЙ МОТОР",
+    shortLabel: "BLDC",
     icon: iconMotor,
     activeIcon: iconMotorActive,
   },
   {
-    id: 'modes',
-    navLabel: '9 ПЕРСОНАЛЬНЫХ НАСТРОЕК',
-    shortLabel: '9 AUTO',
+    id: "modes",
+    navLabel: "9 ПЕРСОНАЛЬНЫХ НАСТРОЕК:\nОТ КЛАССИКИ ДО КРЕАТИВА",
+    shortLabel: "9 AUTO",
     icon: iconPrograms,
     activeIcon: iconProgramsActive,
   },
-]
+];
 
 const modes: Mode[] = [
   {
-    title: 'Интенсивный поток воздуха',
-    speed: 'до 19 м/с',
-    temperature: 'до 90°C',
+    title: "Интенсивный поток воздуха",
+    speed: "до 19 м/с",
+    temperature: "до 90°C",
   },
   {
-    title: 'Умеренный поток воздуха',
-    speed: 'до 12 м/с',
-    temperature: 'до 70 - 90°C',
+    title: "Умеренный поток воздуха",
+    speed: "до 12 м/с",
+    temperature: "до 70 - 90°C",
   },
   {
-    title: 'Деликатная сушка',
-    speed: '7 м/с',
-    temperature: '50 - 70°C',
+    title: "Деликатная сушка",
+    speed: "7 м/с",
+    temperature: "50 - 70°C",
   },
   {
-    title: 'Комбо-режим',
-    speed: 'до 7 - 12 - 19 м/с',
-    temperature: 'до 40 - 60°C',
+    title: "Комбо-режим",
+    speed: "до 7 - 12 - 19 м/с",
+    temperature: "до 40 - 60°C",
   },
   {
-    title: 'Холодный обдув',
-    speed: 'до 19 м/с',
-    temperature: 'до 25°C',
+    title: "Холодный обдув",
+    speed: "до 19 м/с",
+    temperature: "до 25°C",
   },
-]
+];
 
-const stories = [storyOne, storyTwo, storyThree, storyFour, storyFive, storySix]
+const stories = [
+  storyOne,
+  storyTwo,
+  storySix,
+  storyThree,
+  storyFour,
+  storyFive,
+];
 
 function App() {
-  const [activeSlide, setActiveSlide] = useState(0)
-  const slideRefs = useRef<(HTMLElement | null)[]>([])
+  const [activeSlide, setActiveSlide] = useState(0);
+  const slideRefs = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         const centeredEntry = entries
           .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
         if (!centeredEntry) {
-          return
+          return;
         }
 
         const nextIndex = Number(
           (centeredEntry.target as HTMLElement).dataset.index,
-        )
+        );
 
         if (Number.isFinite(nextIndex)) {
-          setActiveSlide(nextIndex)
+          setActiveSlide(nextIndex);
         }
       },
       {
         threshold: [0.35, 0.5, 0.65, 0.8],
       },
-    )
+    );
 
     slideRefs.current.forEach((element) => {
       if (element) {
-        observer.observe(element)
+        observer.observe(element);
       }
-    })
+    });
 
-    return () => observer.disconnect()
-  }, [])
+    return () => observer.disconnect();
+  }, []);
 
   const handleSelectSlide = (index: number) => {
     slideRefs.current[index]?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center',
-    })
-  }
+      behavior: "smooth",
+      block: "center",
+    });
+  };
 
   return (
     <main className="product-page">
@@ -150,7 +157,7 @@ function App() {
 
       <SlideSection
         refCallback={(element) => {
-          slideRefs.current[0] = element
+          slideRefs.current[0] = element;
         }}
         index={0}
         isActive={activeSlide === 0}
@@ -161,7 +168,7 @@ function App() {
 
       <SlideSection
         refCallback={(element) => {
-          slideRefs.current[1] = element
+          slideRefs.current[1] = element;
         }}
         index={1}
         isActive={activeSlide === 1}
@@ -172,7 +179,7 @@ function App() {
 
       <SlideSection
         refCallback={(element) => {
-          slideRefs.current[2] = element
+          slideRefs.current[2] = element;
         }}
         index={2}
         isActive={activeSlide === 2}
@@ -183,7 +190,7 @@ function App() {
 
       <SlideSection
         refCallback={(element) => {
-          slideRefs.current[3] = element
+          slideRefs.current[3] = element;
         }}
         index={3}
         isActive={activeSlide === 3}
@@ -204,67 +211,69 @@ function App() {
         </div>
       </SlideSection>
     </main>
-  )
+  );
 }
 
 function SlideSection({
   children,
-  className = '',
+  className = "",
   index,
   isActive,
   meta,
   refCallback,
 }: {
-  children: React.ReactNode
-  className?: string
-  index: number
-  isActive: boolean
-  meta: SlideMeta
-  refCallback: (element: HTMLElement | null) => void
+  children: React.ReactNode;
+  className?: string;
+  index: number;
+  isActive: boolean;
+  meta: SlideMeta;
+  refCallback: (element: HTMLElement | null) => void;
 }) {
   return (
     <section
       ref={refCallback}
-      className={`product-slide ${className} ${isActive ? 'is-active' : ''}`.trim()}
+      className={`product-slide ${className} ${isActive ? "is-active" : ""}`.trim()}
       data-index={index}
       id={meta.id}
       aria-label={meta.navLabel}
     >
       {children}
     </section>
-  )
+  );
 }
 
 /** Сколько иконок одновременно на дуге (центр + по 2 сверху и снизу) */
-const WHEEL_SLOT_COUNT = 5
+const WHEEL_SLOT_COUNT = 5;
 
 /** Угловой диапазон дуги между крайними иконками */
-const WHEEL_VISIBLE_ARC_DEG = 60
+const WHEEL_VISIBLE_ARC_DEG = 90;
 
-const WHEEL_FEATHER_SLIDE_INDEX = slides.findIndex((slide) => slide.id === 'light')
-const WHEEL_FEATHER_SLOT_OFFSET = -2
+const WHEEL_FEATHER_SLIDE_INDEX = slides.findIndex(
+  (slide) => slide.id === "light",
+);
+const WHEEL_FEATHER_SLOT_OFFSET = -2;
 
 const WHEEL_SLOT_OFFSETS = Array.from(
   { length: WHEEL_SLOT_COUNT },
   (_, index) => index - Math.floor(WHEEL_SLOT_COUNT / 2),
-)
+);
 
 type WheelSlot = {
-  offset: number
-  slideIndex: number
-}
+  offset: number;
+  slideIndex: number;
+};
 
 function getWheelStepDeg() {
-  return WHEEL_VISIBLE_ARC_DEG / (WHEEL_SLOT_COUNT - 1)
+  return WHEEL_VISIBLE_ARC_DEG / (WHEEL_SLOT_COUNT - 1);
 }
 
 function getWheelPolar(offset: number, stepDeg: number) {
-  const angle = (offset * stepDeg * Math.PI) / 180
+  const angle = (offset * stepDeg * Math.PI) / 180;
 
   return {
     x: Math.cos(angle),
     y: Math.sin(angle),
-  }
+  };
 }
 
 function getWheelSlideIndex(
@@ -272,7 +281,7 @@ function getWheelSlideIndex(
   offset: number,
   total: number,
 ) {
-  return (activeIndex + offset + total) % total
+  return (activeIndex + offset + total) % total;
 }
 
 function getWheelSlots(activeIndex: number, total: number): WheelSlot[] {
@@ -281,16 +290,16 @@ function getWheelSlots(activeIndex: number, total: number): WheelSlot[] {
       const slideIndex =
         activeIndex === WHEEL_FEATHER_SLIDE_INDEX
           ? getWheelSlideIndex(activeIndex, -1, total)
-          : WHEEL_FEATHER_SLIDE_INDEX
+          : WHEEL_FEATHER_SLIDE_INDEX;
 
-      return { offset, slideIndex }
+      return { offset, slideIndex };
     }
 
     return {
       offset,
       slideIndex: getWheelSlideIndex(activeIndex, offset, total),
-    }
-  })
+    };
+  });
 }
 
 function SideWheel({
@@ -298,51 +307,65 @@ function SideWheel({
   items,
   onSelect,
 }: {
-  activeIndex: number
-  items: SlideMeta[]
-  onSelect: (index: number) => void
+  activeIndex: number;
+  items: SlideMeta[];
+  onSelect: (index: number) => void;
 }) {
-  const wheelStepDeg = getWheelStepDeg()
+  const wheelStepDeg = getWheelStepDeg();
 
   return (
     <nav className="side-wheel" aria-label="Навигация по слайдам">
       <div className="wheel-stage">
         <div className="wheel-orbit" aria-hidden="true" />
         <div className="wheel-items">
-          {getWheelSlots(activeIndex, items.length).map(({ offset, slideIndex }) => {
-            const item = items[slideIndex]
-            const isActive = slideIndex === activeIndex
-            const { x, y } = getWheelPolar(offset, wheelStepDeg)
+          {getWheelSlots(activeIndex, items.length).map(
+            ({ offset, slideIndex }) => {
+              const item = items[slideIndex];
+              const isActive = slideIndex === activeIndex;
+              const { x, y } = getWheelPolar(offset, wheelStepDeg);
 
-            return (
-              <button
-                className={`wheel-button ${isActive ? 'is-active' : ''}`}
-                type="button"
-                key={`${offset}-${slideIndex}`}
-                style={
-                  {
-                    '--wheel-x': x,
-                    '--wheel-y': y,
-                  } as React.CSSProperties
-                }
-                aria-current={isActive ? 'step' : undefined}
-                aria-label={item.navLabel}
-                onClick={() => onSelect(slideIndex)}
-              >
-                <img src={isActive ? item.activeIcon : item.icon} alt="" />
-              </button>
-            )
-          })}
+              return (
+                <button
+                  className={`wheel-button ${isActive ? "is-active" : ""}`}
+                  type="button"
+                  key={`${offset}-${slideIndex}`}
+                  style={
+                    {
+                      "--wheel-x": x,
+                      "--wheel-y": y,
+                    } as React.CSSProperties
+                  }
+                  aria-current={isActive ? "step" : undefined}
+                  aria-label={item.navLabel}
+                  onClick={() => onSelect(slideIndex)}
+                >
+                  <img src={isActive ? item.activeIcon : item.icon} alt="" />
+                </button>
+              );
+            },
+          )}
         </div>
       </div>
       <p className="wheel-label">{items[activeIndex].navLabel}</p>
     </nav>
-  )
+  );
 }
 
 function DuoSlide() {
   return (
     <article className="showcase-card duo-card">
+      <span
+        className="duo-bg-ellipse duo-bg-ellipse--white"
+        aria-hidden="true"
+      />
+      <span
+        className="duo-bg-ellipse duo-bg-ellipse--beige"
+        aria-hidden="true"
+      />
+      <span
+        className="duo-bg-ellipse duo-bg-ellipse--orange"
+        aria-hidden="true"
+      />
       <div className="duo-heading">
         <h1>
           ФЕН и СТАЙЛЕР
@@ -367,7 +390,7 @@ function DuoSlide() {
         <img src={stylerPhoto} alt="Девушка укладывает волосы стайлером" />
       </div>
     </article>
-  )
+  );
 }
 
 function LightSlide() {
@@ -381,7 +404,10 @@ function LightSlide() {
       />
 
       <div className="light-copy">
-        <h2>СУПЕР-ЛЁГКИЙ</h2>
+        <h2>
+          СУПЕР-
+          <span>ЛЁГКИЙ</span>
+        </h2>
         <p>
           Уменьшает усталость рук при сушке волос, делая процедуру удобной и
           приятной даже после напряжённого рабочего дня.
@@ -389,7 +415,7 @@ function LightSlide() {
         <strong>500 г</strong>
       </div>
     </article>
-  )
+  );
 }
 
 function MotorSlide() {
@@ -409,12 +435,12 @@ function MotorSlide() {
       </div>
       <StarBadge className="motor-badge">Салонная мощность</StarBadge>
     </article>
-  )
+  );
 }
 
 function ModesSlide() {
-  const [activeMode, setActiveMode] = useState(0)
-  const mode = modes[activeMode]
+  const [activeMode, setActiveMode] = useState(0);
+  const mode = modes[activeMode];
 
   return (
     <article className="modes-showcase">
@@ -423,11 +449,6 @@ function ModesSlide() {
         src={dryerProduct}
         alt="Фен Yamaguchi с длинным проводом"
       />
-
-      <div className="modes-caption">
-        <span>9 персональных настроек:</span>
-        <strong>от классики до креатива</strong>
-      </div>
 
       <ModePanel
         activeMode={activeMode}
@@ -439,7 +460,7 @@ function ModesSlide() {
         Оптимальный ежедневный режим
       </StarBadge>
     </article>
-  )
+  );
 }
 
 function ModePanel({
@@ -447,22 +468,24 @@ function ModePanel({
   mode,
   onSelectMode,
 }: {
-  activeMode: number
-  mode: Mode
-  onSelectMode: (index: number) => void
+  activeMode: number;
+  mode: Mode;
+  onSelectMode: (index: number) => void;
 }) {
   return (
     <div className="mode-panel">
-      <h2>{mode.title}</h2>
-      <div className="spec-list">
-        <SpecPill type="air">{mode.speed}</SpecPill>
-        <SpecPill type="heat">{mode.temperature}</SpecPill>
+      <div className="mode-card">
+        <h2>{mode.title}</h2>
+        <div className="spec-list">
+          <SpecPill type="air">{mode.speed}</SpecPill>
+          <SpecPill type="heat">{mode.temperature}</SpecPill>
+        </div>
       </div>
       <div className="mode-dots" aria-label="Режимы работы">
         {modes.map((_, index) => (
           <button
             type="button"
-            className={activeMode === index ? 'is-active' : ''}
+            className={activeMode === index ? "is-active" : ""}
             key={index}
             aria-label={`Режим ${index + 1}`}
             aria-pressed={activeMode === index}
@@ -473,32 +496,36 @@ function ModePanel({
         ))}
       </div>
     </div>
-  )
+  );
 }
 
 function SpecPill({
   children,
   type,
 }: {
-  children: React.ReactNode
-  type: 'air' | 'heat'
+  children: React.ReactNode;
+  type: "air" | "heat";
 }) {
   return (
     <span className="spec-pill">
       <span className={`spec-icon spec-icon-${type}`} aria-hidden="true" />
       {children}
     </span>
-  )
+  );
 }
 
 function StarBadge({
   children,
-  className = '',
+  className = "",
 }: {
-  children: React.ReactNode
-  className?: string
+  children: React.ReactNode;
+  className?: string;
 }) {
-  return <strong className={`star-badge ${className}`}>{children}</strong>
+  return (
+    <strong className={`star-badge ${className}`}>
+      <span className="star-badge__text">{children}</span>
+    </strong>
+  );
 }
 
-export default App
+export default App;
