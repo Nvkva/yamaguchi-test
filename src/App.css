@@ -748,17 +748,15 @@
 }
 
 .stories {
-  position: absolute;
+  position: relative;
   z-index: 6;
   --stories-gap: clamp(8px, 0.8vw, 16px);
-  right: 0;
-  bottom: 0;
-  left: 0;
   display: flex;
   gap: var(--stories-gap);
   justify-content: space-between;
   align-items: end;
   overflow-x: hidden;
+  margin-top: clamp(-410px, -35vh, -480px);
   padding: clamp(10px, 0.9vw, 18px) clamp(14px, 1.2vw, 24px);
   opacity: 0.34;
   transform: translate3d(0, 8vh, 0) scale(0.96);

@@ -434,22 +434,24 @@ function ModesSlide() {
   const mode = modes[activeMode];
 
   return (
-    <article className="modes-showcase">
-      <img
-        className="modes-product"
-        src={dryerProduct}
-        alt="Фен Yamaguchi с длинным проводом"
-      />
+    <>
+      <article className="modes-showcase">
+        <img
+          className="modes-product"
+          src={dryerProduct}
+          alt="Фен Yamaguchi с длинным проводом"
+        />
 
-      <ModePanel
-        activeMode={activeMode}
-        mode={mode}
-        onSelectMode={setActiveMode}
-      />
+        <ModePanel
+          activeMode={activeMode}
+          mode={mode}
+          onSelectMode={setActiveMode}
+        />
 
-      <StarBadge className="modes-badge">
-        Оптимальный ежедневный режим
-      </StarBadge>
+        <StarBadge className="modes-badge">
+          Оптимальный ежедневный режим
+        </StarBadge>
+      </article>
 
       <div className="stories" aria-label="Примеры использования">
         {stories.map((story, index) => (
@@ -460,7 +462,7 @@ function ModesSlide() {
           />
         ))}
       </div>
-    </article>
+    </>
   );
 }
 
