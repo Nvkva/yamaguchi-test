@@ -522,7 +522,7 @@ function MotorSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
 }
 
 function ModesSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
-  const [activeMode, setActiveMode] = useState(2);
+  const [activeMode, setActiveMode] = useState(isMobileLayout ? 0 : 2);
   const mode = modes[activeMode];
 
   return (
