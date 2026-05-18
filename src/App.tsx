@@ -531,8 +531,7 @@ function ModesSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
     <>
       <div className="modes-mobile-header" aria-hidden="true">
         <div className="modes-mobile-badge">
-          <span>9</span>
-          <small>AUTO programs</small>
+          <img src={iconProgramsActive} alt="" />
         </div>
         <p>9 ПЕРСОНАЛЬНЫХ НАСТРОЕК: ОТ КЛАССИКИ ДО КРЕАТИВА</p>
       </div>
