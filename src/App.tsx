@@ -19,6 +19,12 @@ import iconMotor from "./assets/yamaguchi/Group 87612055.png";
 import iconFeather from "./assets/yamaguchi/Group 87612056.png";
 import iconDryer from "./assets/yamaguchi/hairdryer-1.png";
 import iconDryerActive from "./assets/yamaguchi/hairdryer.png";
+import mobileDuoVisual from "./assets/mobile/image 48.png";
+import mobileMotorVisual from "./assets/mobile/image 47.png";
+import mobileModesVisual from "./assets/mobile/Frame 87612297.png";
+import mobileLightModel from "./assets/mobile/light-model-mobile.png";
+import windIcon from "./assets/mobile/wind-02.png";
+import thermometerIcon from "./assets/mobile/thermometer-02.png";
 import "./App.css";
 
 type SlideMeta = {
@@ -88,7 +94,7 @@ const modes: Mode[] = [
     temperature: "до 40 - 60°C",
   },
   {
-    title: "Холодный обдув",
+    title: "Комбо-режим",
     speed: "до 19 м/с",
     temperature: "до 25°C",
   },
@@ -105,9 +111,29 @@ const stories = [
 
 function App() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isMobileLayout, setIsMobileLayout] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(max-width: 760px)").matches
+      : false,
+  );
   const slideRefs = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 760px)");
+    const handleChange = (event: MediaQueryListEvent) => {
+      setIsMobileLayout(event.matches);
+    };
+
+    mediaQuery.addEventListener("change", handleChange);
+
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
+
+  useEffect(() => {
+    if (isMobileLayout) {
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         const centeredEntry = entries
@@ -138,7 +164,7 @@ function App() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [isMobileLayout]);
 
   const handleSelectSlide = (index: number) => {
     slideRefs.current[index]?.scrollIntoView({
@@ -149,21 +175,23 @@ function App() {
 
   return (
     <main className="product-page">
-      <SideWheel
-        activeIndex={activeSlide}
-        items={slides}
-        onSelect={handleSelectSlide}
-      />
+      {!isMobileLayout && (
+        <SideWheel
+          activeIndex={activeSlide}
+          items={slides}
+          onSelect={handleSelectSlide}
+        />
+      )}
 
       <SlideSection
         refCallback={(element) => {
           slideRefs.current[0] = element;
         }}
         index={0}
-        isActive={activeSlide === 0}
+        isActive={isMobileLayout || activeSlide === 0}
         meta={slides[0]}
       >
-        <DuoSlide />
+        <DuoSlide isMobileLayout={isMobileLayout} />
       </SlideSection>
 
       <SlideSection
@@ -171,10 +199,11 @@ function App() {
           slideRefs.current[1] = element;
         }}
         index={1}
-        isActive={activeSlide === 1}
+        isActive={isMobileLayout || activeSlide === 1}
         meta={slides[1]}
+        className="product-slide--light"
       >
-        <LightSlide />
+        <LightSlide isMobileLayout={isMobileLayout} />
       </SlideSection>
 
       <SlideSection
@@ -182,10 +211,10 @@ function App() {
           slideRefs.current[2] = element;
         }}
         index={2}
-        isActive={activeSlide === 2}
+        isActive={isMobileLayout || activeSlide === 2}
         meta={slides[2]}
       >
-        <MotorSlide />
+        <MotorSlide isMobileLayout={isMobileLayout} />
       </SlideSection>
 
       <SlideSection
@@ -193,12 +222,12 @@ function App() {
           slideRefs.current[3] = element;
         }}
         index={3}
-        isActive={activeSlide === 3}
+        isActive={isMobileLayout || activeSlide === 3}
         meta={slides[3]}
         className="product-slide--modes"
       >
         <div className="modes-block">
-          <ModesSlide />
+          <ModesSlide isMobileLayout={isMobileLayout} />
         </div>
       </SlideSection>
     </main>
@@ -342,7 +371,7 @@ function SideWheel({
   );
 }
 
-function DuoSlide() {
+function DuoSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
   return (
     <article className="showcase-card duo-card">
       <span
@@ -372,7 +401,7 @@ function DuoSlide() {
 
       <img
         className="duo-product"
-        src={heroProduct}
+        src={isMobileLayout ? mobileDuoVisual : heroProduct}
         alt="Фен и стайлер Yamaguchi рядом с волосами"
       />
 
@@ -384,32 +413,95 @@ function DuoSlide() {
   );
 }
 
-function LightSlide() {
+function LightSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
   return (
     <article className="showcase-card light-card">
-      <StarBadge className="light-badge">Не тяжелее чашки кофе</StarBadge>
-      <img
-        className="light-model"
-        src={lightModel}
-        alt="Девушка держит стайлер Yamaguchi и чашку кофе"
-      />
-
-      <div className="light-copy">
-        <h2>
-          СУПЕР-
-          <span>ЛЁГКИЙ</span>
-        </h2>
-        <p>
-          Уменьшает усталость рук при сушке волос, делая процедуру удобной и
-          приятной даже после напряжённого рабочего дня.
-        </p>
-        <strong>500 г</strong>
+      <div className="light-top-pill" aria-label="Лёгкость и комфорт в руке">
+        <span className="light-top-pill__icon" aria-hidden="true">
+          <img src={iconFeatherActive} alt="" />
+        </span>
+        <p>ЛЁГКОСТЬ И КОМФОРТ В РУКЕ</p>
       </div>
+      <StarBadge className="light-badge">Не тяжелее чашки кофе</StarBadge>
+      {isMobileLayout ? (
+        <>
+          <div className="light-copy">
+            <h2>СУПЕРЛЁГКИЙ</h2>
+            <p>
+              Уменьшает усталость рук при сушке волос, делая процедуру удобной и
+              приятной даже после напряжённого рабочего дня.
+            </p>
+            <strong>500 г</strong>
+          </div>
+          <img
+            className="light-model"
+            src={mobileLightModel}
+            alt="Девушка держит стайлер Yamaguchi и чашку кофе"
+          />
+        </>
+      ) : (
+        <>
+          <img
+            className="light-model"
+            src={lightModel}
+            alt="Девушка держит стайлер Yamaguchi и чашку кофе"
+          />
+          <div className="light-copy">
+            <h2>
+              СУПЕР-
+              <span>ЛЁГКИЙ</span>
+            </h2>
+            <p>
+              Уменьшает усталость рук при сушке волос, делая процедуру удобной и
+              приятной даже после напряжённого рабочего дня.
+            </p>
+            <strong>500 г</strong>
+          </div>
+        </>
+      )}
     </article>
   );
 }
 
-function MotorSlide() {
+function MotorSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
+  if (isMobileLayout) {
+    return (
+      <article className="showcase-card motor-card motor-card--mobile">
+        <div
+          className="motor-top-pill"
+          aria-label="Инновационный японский мотор"
+        >
+          <span className="motor-top-pill__icon" aria-hidden="true">
+            <img src={iconMotorActive} alt="" />
+          </span>
+          <p>ИННОВАЦИОННЫЙ ЯПОНСКИЙ МОТОР</p>
+        </div>
+
+        <div className="motor-copy motor-copy--mobile">
+          <h2>
+            ДЛЯ ЦЕНИТЕЛЕЙ
+            <span>КОМФОРТА</span>
+            <span>И КАЧЕСТВА</span>
+          </h2>
+          <p>В УХОДЕ ЗА ВОЛОСАМИ</p>
+        </div>
+
+        <div className="motor-mobile-media">
+          <img
+            className="motor-visual"
+            src={mobileMotorVisual}
+            alt="Бесщёточный мотор BLDC внутри фена Yamaguchi"
+          />
+          <p className="motor-mobile-media-caption">
+            Бесщёточный
+            <span>мотор BLDC</span>
+          </p>
+          <StarBadge className="motor-badge">Салонная мощность</StarBadge>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <article className="showcase-card motor-card">
       <img
@@ -429,17 +521,24 @@ function MotorSlide() {
   );
 }
 
-function ModesSlide() {
-  const [activeMode, setActiveMode] = useState(2);
+function ModesSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
+  const [activeMode, setActiveMode] = useState(isMobileLayout ? 0 : 2);
   const mode = modes[activeMode];
 
   return (
     <>
+      <div className="modes-mobile-header" aria-hidden="true">
+        <div className="modes-mobile-badge">
+          <img src={iconProgramsActive} alt="" />
+        </div>
+        <p>9 ПЕРСОНАЛЬНЫХ НАСТРОЕК: ОТ КЛАССИКИ ДО КРЕАТИВА</p>
+      </div>
+
       <article className="modes-showcase">
         <div className="modes-composition">
           <img
             className="modes-product"
-            src={dryerProduct}
+            src={isMobileLayout ? mobileModesVisual : dryerProduct}
             alt="Фен Yamaguchi с длинным проводом"
           />
 
@@ -457,11 +556,12 @@ function ModesSlide() {
 
       <div className="stories" aria-label="Примеры использования">
         {stories.map((story, index) => (
-          <img
-            src={story}
-            alt={`Пример использования стайлера ${index + 1}`}
-            key={story}
-          />
+          <div className="story-card" key={story}>
+            <img
+              src={story}
+              alt={`Пример использования стайлера ${index + 1}`}
+            />
+          </div>
         ))}
       </div>
     </>
@@ -511,9 +611,11 @@ function SpecPill({
   children: React.ReactNode;
   type: "air" | "heat";
 }) {
+  const iconSrc = type === "air" ? windIcon : thermometerIcon;
+
   return (
     <span className="spec-pill">
-      <span className={`spec-icon spec-icon-${type}`} aria-hidden="true" />
+      <img className="spec-icon" src={iconSrc} alt="" aria-hidden="true" />
       {children}
     </span>
   );
