@@ -842,7 +842,6 @@
   }
 
   .product-slide {
-    min-height: auto;
     padding: 0;
     place-items: stretch;
     scroll-snap-align: none;
@@ -927,7 +926,6 @@
 
   .duo-media {
     z-index: 5;
-    bottom: 15%;
     width: 50%;
   }
 
@@ -1041,7 +1039,6 @@
 
   .light-card {
     box-sizing: border-box;
-    min-height: 1190px;
     padding: 10px 16px 0;
   }
 
@@ -1068,10 +1065,10 @@
 
   .light-model {
     z-index: 1;
-    left: 50%;
+    top: 25vh;
+    left: 0;
     width: min(100%, 336px);
     max-width: none;
-    transform: translateX(-50%);
     bottom: 8px;
   }
 
@@ -1089,12 +1086,12 @@
 
   .light-copy h2 {
     position: absolute;
-    top: 156px;
+    top: 120px;
     left: 50%;
-    width: min(254px, 82vw);
     margin: 0;
-    font-size: clamp(48px, 14vw, 60px);
+    font-size: clamp(30px, 10vw, 38px);
     line-height: 0.96;
+    text-align: center;
     transform: translateX(-50%);
   }
 
@@ -1115,19 +1112,19 @@
 
   .light-copy strong {
     position: absolute;
-    top: 264px;
+    top: 170px;
     left: 50%;
-    min-width: 106px;
-    min-height: 50px;
-    padding: 0 22px;
+    min-width: 56px;
+    min-height: 30px;
+    padding: 0 12px;
     margin: 0;
-    font-size: 35px;
+    font-size: 20px;
     transform: translateX(-50%);
   }
 
   .light-badge {
-    top: 402px;
-    right: 8px;
+    top: 185px;
+    right: 30px;
     left: auto;
     width: 96px;
     padding: 12px;
@@ -1151,9 +1148,8 @@
     position: static;
     width: auto;
     margin-top: 37px;
-    padding: 0 0 0 20px;
     color: #ffffff;
-    text-align: left;
+    text-align: center;
   }
 
   .motor-copy--mobile h2 {
@@ -1177,7 +1173,7 @@
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: 0;
-    text-align: left;
+    text-align: center;
     text-transform: uppercase;
   }
 
@@ -1364,10 +1360,6 @@
 @media (max-width: 430px) {
   .showcase-card {
     min-height: min(720px, calc(100svh - 36px));
-  }
-
-  .light-card {
-    min-height: 1190px;
   }
 
   .motor-card--mobile {

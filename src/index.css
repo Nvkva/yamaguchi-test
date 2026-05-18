@@ -18,12 +18,16 @@ html {
   scroll-behavior: smooth;
   scroll-snap-type: y mandatory;
   background: #7F7875;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 body {
   min-width: 320px;
   margin: 0;
   background: #7F7875;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 button,
@@ -39,6 +43,8 @@ img {
 
 #root {
   min-height: 100svh;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
