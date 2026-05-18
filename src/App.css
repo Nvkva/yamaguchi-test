@@ -694,7 +694,7 @@
   align-items: center;
   gap: 10px;
   border-radius: 999px;
-  background: #3f3f40;
+  background: #3D3D3D;
   box-shadow: 0 10px 22px rgba(34, 34, 34, 0.2);
   color: #ffffff;
   font-size: clamp(22px, 1.8vw, 34px);
@@ -704,56 +704,11 @@
 }
 
 .spec-icon {
-  position: relative;
-  display: inline-block;
+  display: block;
   width: 30px;
   height: 30px;
   flex: 0 0 auto;
-  color: var(--accent);
-}
-
-.spec-icon-air::before,
-.spec-icon-air::after {
-  position: absolute;
-  left: 3px;
-  width: 22px;
-  height: 3px;
-  border-radius: 999px;
-  background: currentColor;
-  box-shadow: 0 9px 0 currentColor;
-  content: '';
-}
-
-.spec-icon-air::before {
-  top: 7px;
-}
-
-.spec-icon-air::after {
-  top: 23px;
-  width: 14px;
-}
-
-.spec-icon-heat::before {
-  position: absolute;
-  top: 3px;
-  left: 11px;
-  width: 6px;
-  height: 20px;
-  border: 3px solid currentColor;
-  border-bottom: 0;
-  border-radius: 999px 999px 0 0;
-  content: '';
-}
-
-.spec-icon-heat::after {
-  position: absolute;
-  bottom: 2px;
-  left: 5px;
-  width: 16px;
-  height: 16px;
-  border: 3px solid currentColor;
-  border-radius: 50%;
-  content: '';
+  object-fit: contain;
 }
 
 .mode-dots {
@@ -1260,7 +1215,7 @@
     min-height: 321px;
     padding: 41px 28px 28px;
     border-radius: 38px;
-    background: rgba(157, 157, 157, 0.92);
+    background: linear-gradient(180deg, #7D7A79 0%, #A29C9A 100%);
   }
 
   .mode-panel h2 {
@@ -1288,35 +1243,6 @@
   .spec-icon {
     width: 28px;
     height: 28px;
-  }
-
-  .spec-icon-air::before,
-  .spec-icon-air::after {
-    width: 22px;
-    height: 3px;
-  }
-
-  .spec-icon-air::before {
-    top: 7px;
-  }
-
-  .spec-icon-air::after {
-    top: 24px;
-    width: 14px;
-  }
-
-  .spec-icon-heat::before {
-    left: 11px;
-    width: 6px;
-    height: 21px;
-    border-width: 3px;
-  }
-
-  .spec-icon-heat::after {
-    left: 6px;
-    width: 16px;
-    height: 16px;
-    border-width: 3px;
   }
 
   .mode-dots {

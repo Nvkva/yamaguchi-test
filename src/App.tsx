@@ -22,6 +22,8 @@ import iconDryerActive from "./assets/yamaguchi/hairdryer.png";
 import mobileDuoVisual from "./assets/mobile/image 48.png";
 import mobileMotorVisual from "./assets/mobile/image 47.png";
 import mobileModesVisual from "./assets/mobile/Frame 87612297.png";
+import windIcon from "./assets/mobile/wind-02.png";
+import thermometerIcon from "./assets/mobile/thermometer-02.png";
 import "./App.css";
 
 type SlideMeta = {
@@ -91,7 +93,7 @@ const modes: Mode[] = [
     temperature: "до 40 - 60°C",
   },
   {
-    title: "Холодный обдув",
+    title: "Комбо-режим",
     speed: "до 19 м/с",
     temperature: "до 25°C",
   },
@@ -612,9 +614,11 @@ function SpecPill({
   children: React.ReactNode;
   type: "air" | "heat";
 }) {
+  const iconSrc = type === "air" ? windIcon : thermometerIcon;
+
   return (
     <span className="spec-pill">
-      <span className={`spec-icon spec-icon-${type}`} aria-hidden="true" />
+      <img className="spec-icon" src={iconSrc} alt="" aria-hidden="true" />
       {children}
     </span>
   );
