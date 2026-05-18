@@ -568,6 +568,12 @@
   background: #bbb4b0;
 }
 
+.motor-top-pill,
+.motor-mobile-media,
+.motor-mobile-media-caption {
+  display: none;
+}
+
 .motor-visual {
   position: absolute;
   inset: 0;
@@ -1084,32 +1090,130 @@
     font-size: 11px;
   }
 
-  .motor-visual {
-    object-position: 52% 44%;
+  .motor-card--mobile {
+    display: flex;
+    min-height: calc(100vw * 3);
+    padding-bottom: calc(100vw * 0.47);
+    flex-direction: column;
+    overflow: visible;
+    background: #7F7875;
   }
 
-  .motor-copy {
-    top: 8%;
-    right: 7%;
-    left: 7%;
+  .motor-top-pill {
+    display: flex;
+    width: 100%;
+    min-height: 100px;
+    padding: 12px 18px 12px 12px;
+    align-items: center;
+    gap: 17px;
+    border-radius: 0 50px 50px 0;
+    background: #d8d8d8;
+    color: #5f5a58;
+  }
+
+  .motor-top-pill__icon {
+    display: grid;
+    width: 76px;
+    height: 76px;
+    flex: 0 0 76px;
+    place-items: center;
+    overflow: visible;
+  }
+
+  .motor-top-pill__icon img {
+    width: 104px;
+    height: 104px;
+    object-fit: contain;
+  }
+
+  .motor-top-pill p {
+    max-width: 178px;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.12;
+    text-transform: uppercase;
+  }
+
+  .motor-copy--mobile {
+    position: static;
     width: auto;
-    text-align: center;
+    margin-top: 37px;
+    padding: 0 0 0 20px;
+    color: #ffffff;
+    text-align: left;
   }
 
-  .motor-copy h2 {
-    font-size: clamp(19px, 5.5vw, 28px);
+  .motor-copy--mobile h2 {
+    margin: 0 0 26px;
+    color: #ffffff;
+    font-size: 35px;
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: 0;
   }
 
-  .motor-copy p {
-    font-size: clamp(15px, 4vw, 20px);
+  .motor-copy--mobile h2 span {
+    display: block;
+    white-space: normal;
   }
 
-  .motor-badge {
-    right: 5%;
-    bottom: 9%;
-    width: 82px;
-    padding: 12px;
-    font-size: 10px;
+  .motor-copy--mobile p {
+    margin: 0;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: 0;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .motor-mobile-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin-top: 34px;
+  }
+
+  .motor-mobile-media .motor-visual {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .motor-mobile-media-caption {
+    position: absolute;
+    z-index: 3;
+    top: 20px;
+    left: 20px;
+    display: block;
+    margin: 0;
+    color: #4b4b4d;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: 0;
+  }
+
+  .motor-mobile-media-caption span {
+    display: block;
+  }
+
+  .motor-mobile-media .motor-badge {
+    right: auto;
+    bottom: -40vw;
+    left: 50%;
+    width: min(55vw, 176px);
+    padding: 22px;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.08;
+    transform: translateX(-50%);
   }
 
   .modes-product {
@@ -1290,6 +1394,10 @@
 @media (max-width: 430px) {
   .showcase-card {
     min-height: min(720px, calc(100svh - 36px));
+  }
+
+  .motor-card--mobile {
+    min-height: calc(100vw * 3);
   }
 
   .mode-panel {

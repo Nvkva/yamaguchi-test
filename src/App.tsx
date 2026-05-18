@@ -121,7 +121,6 @@ function App() {
       setIsMobileLayout(event.matches);
     };
 
-    setIsMobileLayout(mediaQuery.matches);
     mediaQuery.addEventListener("change", handleChange);
 
     return () => mediaQuery.removeEventListener("change", handleChange);
@@ -465,11 +464,49 @@ function LightSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
 }
 
 function MotorSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
+  if (isMobileLayout) {
+    return (
+      <article className="showcase-card motor-card motor-card--mobile">
+        <div
+          className="motor-top-pill"
+          aria-label="Инновационный японский мотор"
+        >
+          <span className="motor-top-pill__icon" aria-hidden="true">
+            <img src={iconMotorActive} alt="" />
+          </span>
+          <p>ИННОВАЦИОННЫЙ ЯПОНСКИЙ МОТОР</p>
+        </div>
+
+        <div className="motor-copy motor-copy--mobile">
+          <h2>
+            ДЛЯ ЦЕНИТЕЛЕЙ
+            <span>КОМФОРТА</span>
+            <span>И КАЧЕСТВА</span>
+          </h2>
+          <p>В УХОДЕ ЗА ВОЛОСАМИ</p>
+        </div>
+
+        <div className="motor-mobile-media">
+          <img
+            className="motor-visual"
+            src={mobileMotorVisual}
+            alt="Бесщёточный мотор BLDC внутри фена Yamaguchi"
+          />
+          <p className="motor-mobile-media-caption">
+            Бесщёточный
+            <span>мотор BLDC</span>
+          </p>
+          <StarBadge className="motor-badge">Салонная мощность</StarBadge>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <article className="showcase-card motor-card">
       <img
         className="motor-visual"
-        src={isMobileLayout ? mobileMotorVisual : motorVisual}
+        src={motorVisual}
         alt="Бесщёточный мотор BLDC внутри фена Yamaguchi"
       />
       <div className="motor-copy">
