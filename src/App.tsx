@@ -22,6 +22,7 @@ import iconDryerActive from "./assets/yamaguchi/hairdryer.png";
 import mobileDuoVisual from "./assets/mobile/image 48.png";
 import mobileMotorVisual from "./assets/mobile/image 47.png";
 import mobileModesVisual from "./assets/mobile/Frame 87612297.png";
+import mobileLightModel from "./assets/mobile/light-model-mobile.png";
 import windIcon from "./assets/mobile/wind-02.png";
 import thermometerIcon from "./assets/mobile/thermometer-02.png";
 import "./App.css";
@@ -425,10 +426,7 @@ function LightSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
       {isMobileLayout ? (
         <>
           <div className="light-copy">
-            <h2>
-              СУПЕР-
-              <span>ЛЁГКИЙ</span>
-            </h2>
+            <h2>СУПЕРЛЁГКИЙ</h2>
             <p>
               Уменьшает усталость рук при сушке волос, делая процедуру удобной и
               приятной даже после напряжённого рабочего дня.
@@ -437,7 +435,7 @@ function LightSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
           </div>
           <img
             className="light-model"
-            src={lightModel}
+            src={mobileLightModel}
             alt="Девушка держит стайлер Yamaguchi и чашку кофе"
           />
         </>
