@@ -635,8 +635,8 @@
 .modes-composition {
   position: absolute;
   z-index: 3;
-  top: 10%;
-  left: 50%;
+  top: 15%;
+  left: 60%;
   width: min(94vw, 1624px);
   transform: translateX(-42%);
 }
@@ -652,7 +652,7 @@
 .mode-panel {
   position: absolute;
   z-index: 1;
-  top: 22%;
+  top: 20%;
   left: 10.5%;
   width: 21.3%;
   min-width: 240px;

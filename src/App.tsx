@@ -44,28 +44,28 @@ type Mode = {
 const slides: SlideMeta[] = [
   {
     id: "duo",
-    navLabel: "ФЕН-СТАЙЛЕР 2 В 1",
+    navLabel: "Фен-стайлер 2 в 1",
     shortLabel: "2 в 1",
     icon: iconDryer,
     activeIcon: iconDryerActive,
   },
   {
     id: "light",
-    navLabel: "СУПЕРЛЁГКИЙ",
+    navLabel: "Суперлегкий",
     shortLabel: "500 г",
     icon: iconFeather,
     activeIcon: iconFeatherActive,
   },
   {
     id: "motor",
-    navLabel: "ИННОВАЦИОННЫЙ ЯПОНСКИЙ МОТОР",
+    navLabel: "Инновационный\nяпонский мотор",
     shortLabel: "BLDC",
     icon: iconMotor,
     activeIcon: iconMotorActive,
   },
   {
     id: "modes",
-    navLabel: "9 ПЕРСОНАЛЬНЫХ НАСТРОЕК:\nОТ КЛАССИКИ ДО КРЕАТИВА",
+    navLabel: "9 персональных настроек:\nот классики до креатива",
     shortLabel: "9 AUTO",
     icon: iconPrograms,
     activeIcon: iconProgramsActive,
@@ -117,6 +117,10 @@ function App() {
       : false,
   );
   const slideRefs = useRef<(HTMLElement | null)[]>([]);
+  const activeSlideRef = useRef(0);
+  const isWheelLockedRef = useRef(false);
+  const wheelLockTimeoutRef = useRef<number | null>(null);
+  const wheelDeltaAccumulatorRef = useRef(0);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 760px)");
@@ -128,6 +132,10 @@ function App() {
 
     return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
+
+  useEffect(() => {
+    activeSlideRef.current = activeSlide;
+  }, [activeSlide]);
 
   useEffect(() => {
     if (isMobileLayout) {
@@ -164,6 +172,84 @@ function App() {
     });
 
     return () => observer.disconnect();
+  }, [isMobileLayout]);
+
+  useEffect(() => {
+    if (isMobileLayout) {
+      return;
+    }
+
+    const unlockWheel = () => {
+      isWheelLockedRef.current = false;
+
+      if (wheelLockTimeoutRef.current !== null) {
+        window.clearTimeout(wheelLockTimeoutRef.current);
+        wheelLockTimeoutRef.current = null;
+      }
+    };
+
+    const lockWheelForTransition = () => {
+      isWheelLockedRef.current = true;
+      wheelDeltaAccumulatorRef.current = 0;
+
+      if (wheelLockTimeoutRef.current !== null) {
+        window.clearTimeout(wheelLockTimeoutRef.current);
+      }
+
+      wheelLockTimeoutRef.current = window.setTimeout(() => {
+        isWheelLockedRef.current = false;
+        wheelLockTimeoutRef.current = null;
+      }, 900);
+    };
+
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey) {
+        return;
+      }
+
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) {
+        return;
+      }
+
+      event.preventDefault();
+
+      if (isWheelLockedRef.current) {
+        return;
+      }
+
+      wheelDeltaAccumulatorRef.current += event.deltaY;
+
+      if (Math.abs(wheelDeltaAccumulatorRef.current) < 100) {
+        return;
+      }
+
+      const direction = wheelDeltaAccumulatorRef.current > 0 ? 1 : -1;
+      wheelDeltaAccumulatorRef.current = 0;
+
+      const currentIndex = activeSlideRef.current;
+      const nextIndex = Math.min(
+        slides.length - 1,
+        Math.max(0, currentIndex + direction),
+      );
+
+      if (nextIndex === currentIndex) {
+        return;
+      }
+
+      lockWheelForTransition();
+      slideRefs.current[nextIndex]?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      unlockWheel();
+      wheelDeltaAccumulatorRef.current = 0;
+    };
   }, [isMobileLayout]);
 
   const handleSelectSlide = (index: number) => {
@@ -416,20 +502,20 @@ function DuoSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
 function LightSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
   return (
     <article className="showcase-card light-card">
-      <div className="light-top-pill" aria-label="Лёгкость и комфорт в руке">
+      <div className="light-top-pill" aria-label="Легкость и комфорт в руке">
         <span className="light-top-pill__icon" aria-hidden="true">
           <img src={iconFeatherActive} alt="" />
         </span>
-        <p>ЛЁГКОСТЬ И КОМФОРТ В РУКЕ</p>
+        <p>Легкость и комфорт в руке</p>
       </div>
       <StarBadge className="light-badge">Не тяжелее чашки кофе</StarBadge>
       {isMobileLayout ? (
         <>
           <div className="light-copy">
-            <h2>СУПЕРЛЁГКИЙ</h2>
+            <h2>Суперлёгкий</h2>
             <p>
               Уменьшает усталость рук при сушке волос, делая процедуру удобной и
-              приятной даже после напряжённого рабочего дня.
+              приятной даже после напряженного рабочего дня.
             </p>
             <strong>500 г</strong>
           </div>
@@ -448,12 +534,12 @@ function LightSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
           />
           <div className="light-copy">
             <h2>
-              СУПЕР-
-              <span>ЛЁГКИЙ</span>
+              Супер-
+              <span>легкий</span>
             </h2>
             <p>
               Уменьшает усталость рук при сушке волос, делая процедуру удобной и
-              приятной даже после напряжённого рабочего дня.
+              приятной даже после напряженного рабочего дня.
             </p>
             <strong>500 г</strong>
           </div>
@@ -474,26 +560,26 @@ function MotorSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
           <span className="motor-top-pill__icon" aria-hidden="true">
             <img src={iconMotorActive} alt="" />
           </span>
-          <p>ИННОВАЦИОННЫЙ ЯПОНСКИЙ МОТОР</p>
+          <p>Инновационный японский мотор</p>
         </div>
 
         <div className="motor-copy motor-copy--mobile">
           <h2>
-            ДЛЯ ЦЕНИТЕЛЕЙ
-            <span>КОМФОРТА</span>
-            <span>И КАЧЕСТВА</span>
+            Для ценителей
+            <span>комфорта</span>
+            <span>и качества</span>
           </h2>
-          <p>В УХОДЕ ЗА ВОЛОСАМИ</p>
+          <p>В уходе за волосами</p>
         </div>
 
         <div className="motor-mobile-media">
           <img
             className="motor-visual"
             src={mobileMotorVisual}
-            alt="Бесщёточный мотор BLDC внутри фена Yamaguchi"
+            alt="Бесщеточный мотор BLDC внутри фена Yamaguchi"
           />
           <p className="motor-mobile-media-caption">
-            Бесщёточный
+            Бесщеточный
             <span>мотор BLDC</span>
           </p>
           <StarBadge className="motor-badge">Салонная мощность</StarBadge>
@@ -507,14 +593,14 @@ function MotorSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
       <img
         className="motor-visual"
         src={motorVisual}
-        alt="Бесщёточный мотор BLDC внутри фена Yamaguchi"
+        alt="Бесщеточный мотор BLDC внутри фена Yamaguchi"
       />
       <div className="motor-copy">
         <h2>
-          ДЛЯ ЦЕНИТЕЛЕЙ КОМФОРТА
-          <span>И КАЧЕСТВА В УХОДЕ ЗА ВОЛОСАМИ</span>
+          Для ценителей комфорта
+          <span>и качества в уходе за волосами</span>
         </h2>
-        <p>Бесщёточный мотор BLDC</p>
+        <p>Бесщеточный мотор BLDC</p>
       </div>
       <StarBadge className="motor-badge">Салонная мощность</StarBadge>
     </article>
@@ -531,7 +617,7 @@ function ModesSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
         <div className="modes-mobile-badge">
           <img src={iconProgramsActive} alt="" />
         </div>
-        <p>9 ПЕРСОНАЛЬНЫХ НАСТРОЕК: ОТ КЛАССИКИ ДО КРЕАТИВА</p>
+        <p>9 персональных настроек: от классики до креатива</p>
       </div>
 
       <article className="modes-showcase">
