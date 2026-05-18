@@ -38,6 +38,10 @@
   margin-right: calc(50% - 50vw);
   margin-left: calc(50% - 50vw);
   padding-bottom: 0;
+  background: linear-gradient(180deg,
+      rgba(121, 114, 110, 0) 0%,
+      #79726E 11.58%,
+      #4B4B4B 31.72%);
 }
 
 .modes-showcase {
@@ -47,10 +51,6 @@
   aspect-ratio: 1920 / 900;
   overflow: hidden;
   opacity: 0.34;
-  background: linear-gradient(180deg,
-      rgba(121, 114, 110, 0) 0%,
-      #79726E 11.58%,
-      #4B4B4B 31.72%);
   transform: translate3d(0, 10vh, 0) scale(0.96);
   transition:
     opacity 580ms ease,
@@ -619,6 +619,8 @@
   height: auto;
   filter: drop-shadow(0 26px 38px rgba(0, 0, 0, 0.18));
   pointer-events: none;
+  position: relative;
+  z-index: 10;
 }
 
 .mode-panel {
@@ -637,7 +639,7 @@
   box-sizing: border-box;
   width: 100%;
   min-height: 274px;
-  padding: 22px 22px 18px;
+  padding: 52px 22px 22px;
   border-radius: 28px 28px 0 34px;
   background: rgba(154, 155, 157, 0.8);
   backdrop-filter: blur(3px);
@@ -655,7 +657,7 @@
 
 .spec-list {
   display: grid;
-  gap: 10px;
+  gap: 22px;
   margin-bottom: 0;
   justify-items: start;
 }
