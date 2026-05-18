@@ -834,29 +834,35 @@
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-.stories img {
-  display: block;
+.story-card {
   width: calc((100% - (var(--stories-gap) * 5)) / 6);
   aspect-ratio: 344 / 572;
   max-width: 100%;
   min-width: 0;
   flex: 0 1 auto;
-  object-fit: cover;
   border-radius: clamp(12px, 1.4vw, 22px);
   filter: drop-shadow(0 20px 28px rgba(28, 28, 28, 0.22));
   scroll-snap-align: center;
   transform: translateY(var(--story-offset, 0));
+  overflow: hidden;
 }
 
-.stories img:nth-child(2) {
+.story-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stories .story-card:nth-child(2) {
   --story-offset: 3vh;
 }
 
-.stories img:nth-child(4) {
+.stories .story-card:nth-child(4) {
   --story-offset: 3vh;
 }
 
-.stories img:nth-child(6) {
+.stories .story-card:nth-child(6) {
   --story-offset: 3vh;
 }
 
@@ -1394,22 +1400,38 @@
   }
 
   .stories {
-    gap: 8px;
+    --stories-side-padding: clamp(8px, 3vw, 12px);
+    --story-card-width: calc(100vw - (var(--stories-side-padding) * 2));
+    gap: 12px;
     justify-content: flex-start;
-    margin-top: 0;
-    padding: 10px clamp(12px, 4vw, 20px) 12px;
+    margin-top: 6px;
+    padding: 8px var(--stories-side-padding) 14px;
     overflow-x: auto;
-    scroll-snap-type: none;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--stories-side-padding);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
-  .stories img {
-    width: 104px;
+  .stories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .story-card {
+    width: var(--story-card-width);
     max-width: none;
-    flex: 0 0 auto;
+    flex: 0 0 var(--story-card-width);
     margin-right: 0;
-    border-radius: 14px;
-    scroll-snap-align: start;
+    border-radius: clamp(24px, 8vw, 36px);
+    scroll-snap-align: center;
     transform: none;
+  }
+
+  .story-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 }
 
@@ -1422,8 +1444,9 @@
     min-height: calc(100vw * 3);
   }
 
-  .stories img {
-    width: 92px;
+  .stories {
+    --stories-side-padding: 8px;
+    --story-card-width: calc(100vw - (var(--stories-side-padding) * 2));
   }
 }
 

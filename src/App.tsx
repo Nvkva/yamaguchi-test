@@ -557,11 +557,12 @@ function ModesSlide({ isMobileLayout }: { isMobileLayout: boolean }) {
 
       <div className="stories" aria-label="Примеры использования">
         {stories.map((story, index) => (
-          <img
-            src={story}
-            alt={`Пример использования стайлера ${index + 1}`}
-            key={story}
-          />
+          <div className="story-card" key={story}>
+            <img
+              src={story}
+              alt={`Пример использования стайлера ${index + 1}`}
+            />
+          </div>
         ))}
       </div>
     </>
