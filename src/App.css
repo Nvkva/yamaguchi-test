@@ -204,7 +204,6 @@
   transform: translate(-50%, -50%);
 }
 
-/* 1. Верхний белый эллипс */
 .duo-bg-ellipse--white {
   top: 10%;
   left: 50%;
@@ -213,7 +212,6 @@
   background: #FFFFFF;
 }
 
-/* 2. Ниже и левее */
 .duo-bg-ellipse--beige {
   top: 42%;
   left: 39%;
@@ -222,7 +220,6 @@
   background: #F5D4AC;
 }
 
-/* 3. Ниже всех и чуть правее центра */
 .duo-bg-ellipse--orange {
   top: 60%;
   left: 73%;
@@ -393,7 +390,6 @@
   text-transform: uppercase;
 }
 
-/* размытый эллипс слева сверху */
 .light-card::before {
   content: "";
   position: absolute;
@@ -726,6 +722,19 @@
 .mode-dots button.is-active {
   background: var(--accent);
   color: #554f49;
+}
+
+@media (min-width: 761px) {
+  .mode-dots button {
+    background: transparent;
+    border: 0;
+  }
+
+  .mode-dots button.is-active {
+    background: #f5d4ac;
+    border: 0;
+    color: #554f49;
+  }
 }
 
 .modes-badge {
@@ -1271,6 +1280,7 @@
   .modes-badge {
     top: 219px;
     left: 50%;
+    z-index: 12;
     width: 146px;
     min-width: 146px;
     max-width: 146px;

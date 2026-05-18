@@ -348,10 +348,8 @@ function SlideSection({
   );
 }
 
-/** Сколько иконок одновременно на дуге (центр + по 2 сверху и снизу) */
 const WHEEL_SLOT_COUNT = 5;
 
-/** Угловой диапазон дуги между крайними иконками */
 const WHEEL_VISIBLE_ARC_DEG = 90;
 
 const WHEEL_FEATHER_SLIDE_INDEX = slides.findIndex(
